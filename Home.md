@@ -1,4 +1,4 @@
-# Defold V Unity
+# Defold versus Unity
 
 This repository is a combination of tests peformed in both the Unity engine and the Defold engine to compare the difference
 
