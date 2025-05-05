@@ -143,6 +143,8 @@ As you can see from the 2 graphs above, Unity wins it in the long run. Defold st
 ### Notes
 Here again, we can again see that Unity is just overall more performant wen it comes to the amount of sprites. Defold seems to be a bit close this time, but again like with the physics, the FPS plummets once the first sprites have been spawned. At the time of writing this, I am not sure what causes this, but I would imagine this can have something to with the languages. Since this test requires the most amount of code excecution in their respective languages (C# and Lua), this could be the factor. To rule this out, I could've wrote the same functionality in C++ in Defold and see if that changed anything, but I feel like that's out of the scope of comparing Defold to Unity.
 
+To get a more clear graph, I removed the 0 values from this graph, otherwise the graph would be unreadable on the far right. The raw data mentioned before still contains this data.
+
 ## Buildsize
 
 ![build_size_defold-Vs-unity](https://github.com/user-attachments/assets/dc4131e9-2ae7-4b6d-8456-42c10e58424a)
