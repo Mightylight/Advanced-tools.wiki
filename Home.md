@@ -1,13 +1,13 @@
 # Defold versus Unity
 
-This repository is a combination of tests peformed in both the Unity engine and the Defold engine to compare the difference
+This repository is a combination of tests peformed in both the Unity engine and the Defold engine to compare the difference.
 
 # Relevance
 At the time or writing this, I am graduating at a company that uses both the Defold engine and the Unity engine. This is why I wanted to compare them on a couple of different metrics and see if there is a clear winner and/or what usecases both engines have.
 
 # What aspects am I testing
 I am going to be testing both engines on the following:
-- Physics. Since Defold seems to be using 2 different physics engines
+- Physics. Defold uses 2 different physics engines based on if 3D or 2D is selected. I want to compare them both to Unity's built-in physics
 - General engine performance
 - Buildsize
 - A small part of usability assessment based on the prototypes made for the tests above
@@ -15,6 +15,27 @@ I am going to be testing both engines on the following:
 # How am I going to be testing these aspects
 To give each engine a fair chance, I tested both engines "out of the box". This means that I did not do any optimizations on either side.
 
+## Physics
+For the physics test, the setup was almost the same for both 3D and 2D, minus a dimension of course:
+- A box made of static objects
+- A spawner that spawns an arbitrary amount of physics objects that fall right into the box
+
+## General engine performance
+For the general engine performance, I used the example shown in Smart penguins' comparison of Godot vs Unity game engine. This test involves moving sprites in a Unit circle:
+- Spawning a prefab (a frying pan in my case) and letting it choose a random point in a Unit circle and moves there.
+- A spawner spawning an arbitrary amount of these prefabs
+
+This mostly tests the language and the engine's respective GameObjects API on how performant they are, because a lot of calculations are done in each prefab.
+
+### Translating sprites
+For translating objects, I didn't use any Unity nor Defold functions, because the primary functions did not line up. Unity uses transform.Translate(), while Defold doesn't use such a thing. In Defold, the normal way of moving an object is through animation. Defold allows you to animate the position of an object through go.Animate(), which also seems like the way to move objects that is being advertised the most. 
+
+To give both engines an equal ground, I wrote the translation of objects myself, which you can see in [Defold](https://github.com/Mightylight/Advanced-tools/blob/main/Advanced_Tools_Defold/scripts/moving_pan.script) and in [Unity](https://github.com/Mightylight/Advanced-tools/blob/main/Advanced_Tools_Unity/Assets/Scripts/MovingPan.cs)
+
+## Buildsize
+This is something that came up while testing the physics and general performance of the engines. I noticed that the buildsizes were VERY different and decided to chart them aswell. The main idea is just to build on different platforms and chart them to see the difference.
+
+# General information
 ## Settings changed
 To make Defold handle these mass amounts of collisions and objects on the screen, I did have to tweak the game.project file to allow for such numbers. The following settings have been changed:
 - collection.max_instances
@@ -23,6 +44,8 @@ To make Defold handle these mass amounts of collisions and objects on the screen
 - physics.max_collisions
 - physics.max_contacts
 - model.max_count
+
+These settings are exclusive to Defold, as Unity was able to handle the amount of objects out of the box
 
 ## Resources and Assets used
 I am going to be taking inspiration from Smart Penguins on Youtube, where he has made a series comparing the Godot and Unity on different aspects, as well as comparing Unity's C# and ECS, which you can view [here](https://www.youtube.com/playlist?list=PLrw9uFU6NhfO03AAFcY2JuFyAc-dSCHTd)
@@ -41,23 +64,6 @@ All tests below were conducted on a pc with the following specs:
 - Ryzen 5 7600
 - 32GB RAM
 
-## Physics
-For the physics test, the setup was almost the same for both 3D and 2D, minus a dimension of course:
-- A box made of static objects
-- A spawner that spawns an arbitrary amount of physics objects that fall right into the box
-
-## General engine performance
-For the general engine performance, I used the example shown in Smart penguins' comparison of Godot vs Unity game engine. This test involves moving sprites in a Unit circle:
-- Spawning a prefab (a frying pan in my case) and letting it choose a random point in a Unit circle and moves there.
-- A spawner spawning an arbitrary amount of these prefabs
-
-## Translating sprites
-For translating objects, I didn't use any Unity nor Defold functions, because the primary functions did not line up. Unity uses transform.Translate(), while Defold doesn't use such a thing. In Defold, the normal way of moving an object is through animation. Defold allows you to animate the position of an object through go.Animate(), which also seems like the way to move objects that is being advertised the most. 
-
-To give both engines an equal ground, I wrote the translation of objects myself, which you can see in [Defold](https://github.com/Mightylight/Advanced-tools/blob/main/Advanced_Tools_Defold/scripts/moving_pan.script) and in [Unity](https://github.com/Mightylight/Advanced-tools/blob/main/Advanced_Tools_Unity/Assets/Scripts/MovingPan.cs)
-
-## Buildsize
-This is something that came up while testing the physics and general performance of the engines. I noticed that the buildsizes were VERY different and decided to chart them aswell.
 
 # Setup
 ## Physics tests
