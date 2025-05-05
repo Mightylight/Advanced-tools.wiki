@@ -37,8 +37,8 @@ The pan sprite was something that I made myself before in a different project.
 
 ## Specs
 All tests below were conducted on a pc with the following specs:
-- Nvidia RTX 4070
-- Ryzen 5 5600
+- Geforce RTX 4070 12GB
+- Ryzen 5 7600
 - 32GB RAM
 
 ## Physics
@@ -112,6 +112,8 @@ This is the setup in Defold
 For the buildsize, I took the project made for all the tests above and build them (release build) on Windows HTML5 and Android, since those are what I have at hand to see if they actually work. Since Defold uses 2 physics engines and I can't combine both the 2D and 3D physics tests AND have them working (which isn't neccesary for comparing buildsizes), I just made sure they were both in the build, which I can confirm by looking at the build report.
 
 ![build_report_scene_inclusion](https://github.com/user-attachments/assets/10a22c63-82e5-4c78-99e9-df854af34873)
+
+All of the build reports can be found [here](https://github.com/Mightylight/Advanced-tools/tree/main/Build%20Reports)
 
 Unity doesn't give an extensive build report like Defold has when building, but you can view it through the editor logs when the build is complete, which is where I got the data from and put it in a text file with every build.
 
