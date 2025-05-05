@@ -15,7 +15,7 @@ I am going to be testing both engines on the following:
 # How am I going to be testing these aspects
 To give each engine a fair chance, I tested both engines "out of the box". This means that I did not do any optimizations on either side.
 
-## The exception
+## Settings changed
 To make Defold handle these mass amounts of collisions and objects on the screen, I did have to tweak the game.project file to allow for such numbers. The following settings have been changed:
 - collection.max_instances
 - sprite.max_count
